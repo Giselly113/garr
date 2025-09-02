@@ -1,0 +1,446 @@
+<!DOCTYPE html> 
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GARIMPATUDO - Produtos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+  <style>
+      body { font-family: 'Nunito', sans-serif;
+       background: #f5f5f5;
+        margin: 0; padding: 0; 
+        display: flex;
+         flex-direction: column; 
+         min-height: 100vh;
+          overflow-x: hidden; 
+          }
+
+    header {
+      background: #ffffff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #0044cc;
+    }
+
+    .icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .login {
+      color: #0044cc;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .login:hover {
+      color: #101e9b;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      color: #0044cc;
+    }
+
+    .user-info img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    .menu-toggle-btn {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #0044cc;
+      padding: 8px;
+    }
+
+    .menu-toggle-btn:hover {
+      color: #002d99;
+      transform: scale(1.1);
+      transition: all 0.2s ease;
+    }
+
+    .menu {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      right: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transform: translateY(-10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      min-width: 180px;
+      z-index: 1001;
+    }
+
+    .menu.show {
+      display: flex;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu a {
+      padding: 12px 18px;
+      text-decoration: none;
+      color: #0044cc;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .menu a:hover {
+      background: #f7f7f7;
+    }
+
+    .search-container {
+      position: relative;
+      margin: 15px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-container input {
+      width: 100%;
+      max-width: 500px;
+      padding: 10px 40px 10px 15px;
+      border-radius: 30px;
+      border: 1px solid #d6d6d6;
+      font-size: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .search-container::after {
+      content: "\f002";
+      font-family: "Font Awesome 5 Free";
+      font-weight: 900;
+      position: absolute;
+      right: 25px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #050303;
+    }
+
+    .grid-promocoes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 15px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .promocao {
+      background: #fff;
+      border: 2px solid #0044cc;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .promocao:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .produto-img {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .promocao-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: 100%;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .titulo-produto {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 0;
+      text-align: center;
+    }
+
+    .descricao {
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+    }
+
+    .timer {
+      font-size: 12px;
+      color: gray;
+      text-align: center;
+    }
+
+    .preco-box {
+      font-size: 18px;
+      font-weight: bold;
+      color: #026fd5;
+      text-align: left;
+      width: 100%;
+      padding-left: 10px;
+    }
+
+    .btn-ver {
+      background: linear-gradient(45deg, #083be4, #0777ff);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 25px;
+      font-weight: bold;
+      text-align: center;
+      width: 70%;
+      text-decoration: none;
+      margin-top: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-ver:hover {
+      background: linear-gradient(45deg, #0044cc, #0066ff);
+      transform: scale(1.05);
+    }
+
+    .logo-loja {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border: 2px solid #fff;
+      background: #fff;
+      z-index: 2;
+    }
+
+    footer {
+      background: #ffffff;
+      color: #0e2eff;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+      border-top: 1px solid #ccc;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .grid-promocoes {
+        grid-template-columns: 1fr;
+        padding: 10px;
+      }
+      .produto-img {
+        height: 150px;
+      }
+      .logo-loja {
+        top: 10px;
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Garimpatudo</div>
+  <div class="icons">
+    <a href="login.html" id="loginBtn" class="login" aria-label="Entrar"><i class="fas fa-user"></i></a>
+    <span id="userInfo" class="user-info" style="display:none;">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Usuário" />
+      <span id="userName"></span>
+    </span>
+    <button id="menuToggle" aria-label="Abrir menu" class="menu-toggle-btn">
+      <i class="fas fa-ellipsis-v"></i>
+    </button>
+    <nav class="menu" id="menu" aria-label="Menu de navegação">
+      <a href="index.html"><i class="fas fa-home"></i> Início</a>
+      <a href="contato.html"><i class="fas fa-envelope"></i> Contato</a>
+     <a href="https://chat.whatsapp.com/KqJZp4XchtzALHwo2Y3Dp6?mode=ems_copy_t" target="_blank"><i class="fas fa-users"></i> Entrar no grupo</a>
+      <a href="admin.html"><i class="fas fa-home"></i> Àrea Restrita</a>
+
+    </nav>
+      <a href="#" id="logoutLink" style="display:none; color:red;"><i class="fas fa-sign-out-alt"></i> Sair</a>
+    </nav>
+  </div>
+</header>
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Buscar produto..." />
+</div>
+
+<section class="promocoes">
+  <div class="grid-promocoes" id="listaProdutos"></div>
+</section>
+
+<footer>© 2025 Garimpatudo - Todos os direitos reservados</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+    authDomain: "garimpatudo-c1d44.firebaseapp.com",
+    projectId: "garimpatudo-c1d44",
+    storageBucket: "garimpatudo-c1d44.appspot.com",
+    messagingSenderId: "1095541536253",
+    appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  // Função de tempo
+  function formatarTempo(ts) {
+    if (!ts) return "Tempo desconhecido";
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    const diff = Math.floor((new Date() - d) / 1000);
+
+    if (diff < 60) return "Postado agora";
+    const min = Math.floor(diff / 60); 
+    if (min < 60) return `Postado há ${min} min`;
+    const h = Math.floor(min / 60); 
+    if (h < 24) return `Postado há ${h}h`;
+    const dS = Math.floor(h / 24); 
+    return `Postado há ${dS} dia${dS > 1 ? "s" : ""}`;
+  }
+
+  // Monta o card do produto
+  function criarProdutoElemento(p, id, lista) {
+    const div = document.createElement("div");
+    div.classList.add("promocao");
+
+    if (p.status === "ativo") {
+      div.onclick = () => window.location.href = `resumo.html?id=${id}`;
+    }
+
+    const tempoPostagem = p.timestamp ? formatarTempo(p.timestamp) : "Tempo desconhecido";
+
+    div.innerHTML = `
+      <img src="${p.imagem}" class="produto-img" alt="${p.nome}">
+      <div class="promocao-info">
+        <h4 class="titulo-produto">${p.nome}</h4>
+        <div class="timer">${tempoPostagem}</div>
+        <div class="preco-box">
+          ${p.status === "ativo" ? "R$ " + p.preco : "<span>Oferta Encerrada</span>"}
+        </div>
+        <a class="btn-ver" ${p.status === "ativo" ? "" : "style='pointer-events:none;opacity:0.5;'"}>Pegar promoção</a>
+      </div>
+      <img src="${p.logoLoja}" class="logo-loja" alt="Logo da Loja">
+    `;
+    lista.appendChild(div);
+  }
+
+  // Carrega produtos do Firestore
+  async function carregarProdutos(termo = "") {
+    const lista = document.getElementById("listaProdutos");
+    lista.innerHTML = "<p>Carregando...</p>";
+    try {
+      const q = query(collection(db, "produtos"), orderBy("timestamp", "desc"));
+      const snap = await getDocs(q);
+      lista.innerHTML = "";
+      let achou = false;
+      snap.forEach(docSnap => {
+        const p = docSnap.data(), id = docSnap.id;
+        if (p.status !== "ativo") return; // 🔴 só mostra produtos ativos
+        if (!termo || p.nome.toLowerCase().includes(termo.toLowerCase())) {
+          achou = true;
+          criarProdutoElemento(p, id, lista);
+        }
+      });
+      if (!achou) lista.innerHTML = "<p>Nenhum produto encontrado.</p>";
+    } catch (err) {
+      lista.innerHTML = "<p>Erro ao carregar produtos.</p>";
+    }
+  }
+
+  // Inicialização
+  window.onload = () => carregarProdutos();
+  document.getElementById("searchInput").addEventListener("input", e => carregarProdutos(e.target.value.trim()));
+
+  // Menu toggle
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    document.getElementById("menu").classList.toggle("show");
+  });
+  document.addEventListener("click", function (event) {
+    const menu = document.getElementById("menu");
+    const toggle = document.getElementById("menuToggle");
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) {
+      menu.classList.remove("show");
+    }
+  });
+  document.querySelectorAll("#menu a").forEach(link => {
+    link.addEventListener("click", () => {
+      document.getElementById("menu").classList.remove("show");
+    });
+  });
+
+  // 🔑 Verifica usuário logado
+  onAuthStateChanged(auth, (user) => {
+    const loginBtn = document.getElementById("loginBtn");
+    const userInfo = document.getElementById("userInfo");
+    const userName = document.getElementById("userName");
+    const logoutLink = document.getElementById("logoutLink");
+
+    if (user) {
+      // pega nome se existir no Firebase Auth
+      userName.innerText = user.displayName || user.email;
+      loginBtn.style.display = "none";
+      userInfo.style.display = "flex";
+      logoutLink.style.display = "inline-block";
+    } else {
+      loginBtn.style.display = "inline-block";
+      userInfo.style.display = "none";
+      logoutLink.style.display = "none";
+    }
+  });
+
+  // 🔴 Logout
+  document.getElementById("logoutLink").addEventListener("click", async (e) => {
+    e.preventDefault();
+    await signOut(auth);
+    window.location.href = "login.html";
+  });
+</script>

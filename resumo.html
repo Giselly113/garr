@@ -1,0 +1,298 @@
+<!DOCTYPE html> 
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto - Garimpatudo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Nunito', sans-serif; background: #f8f9fa; margin: 0; padding: 0; color: #333; }
+
+    /* HEADER */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #fff; border-bottom: 1px solid #ddd; position: relative; }
+    .logo-text { font-size: 22px; font-weight: 700; color: #007bff; }
+
+    nav { 
+      display: flex; 
+      flex-direction: column; 
+      background: #fff; 
+      position: absolute; 
+      top: 60px; 
+      right: 20px; 
+      padding: 15px; 
+      border: 1px solid #ddd; 
+      border-radius: 10px; 
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1); 
+      z-index: 1000; 
+      opacity: 0; 
+      transform: translateY(-10px); 
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    nav.show { 
+      opacity: 1; 
+      transform: translateY(0); 
+      pointer-events: auto; 
+    }
+
+    nav a { text-decoration: none; color: #333; font-weight: 600; padding: 6px 12px; border-radius: 6px; transition: 0.2s; }
+    nav a:hover { background: #007bff; color: #fff; }
+    .menu-toggle { display: block; font-size: 26px; cursor: pointer; background: none; border: none; }
+
+    /* CONTEÚDO */
+    .breadcrumb { font-size: 14px; color: #777; padding: 10px 20px; }
+    .breadcrumb span { color: #333; font-weight: 600; }
+    .container { background: #fff; margin: 20px; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .produto-img { text-align: center; margin-bottom: 15px; }
+    .produto-img img { max-width: 20%; border-radius: 6px; }
+    .titulo { font-size: 20px; font-weight: 700; margin: 10px 0; }
+    .preco { font-size: 28px; font-weight: 700; color: #007bff; margin-bottom: 8px; }
+    .descricao { font-size: 15px; color: #555; margin: 10px 0 15px; line-height: 1.5; }
+
+    /* CUPOM */
+    .cupom-container { text-align: left; margin: 20px 0; display: none; }
+    .cupom { display: inline-block; border: 2px dashed #007bff; background: #e6f0ff; padding: 12px 12px; border-radius: 8px; font-weight: 700; font-size: 16px; color: #007bff; margin-bottom: 8px; }
+    .btn-copiar { background: #007bff; color: #fff; border: none; border-radius: 6px; padding: 8px 13px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .btn-copiar:hover { background: #0056b3; }
+
+    .btns { display: flex; gap: 10px; margin: 15px 0; }
+    .btns button { flex: 1; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .btn-primario { background: #007bff; color: #fff; }
+    .btn-primario:hover { background: #0056b3; }
+
+    .dica { background: #f1f7ff; border-left: 4px solid #007bff; padding: 12px; font-size: 14px; margin-top: 15px; border-radius: 6px; }
+
+    /* TOAST */
+    .toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px); background: #28a745; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 14px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; z-index: 9999; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* CARROSSEL */
+    .carrossel-container { margin-top: 30px; }
+    .carrossel-container h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .carrossel-wrapper { position: relative; }
+    .carrossel { display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth; padding: 10px 0; }
+    .carrossel::-webkit-scrollbar { height: 6px; }
+    .carrossel::-webkit-scrollbar-thumb { background: #007bff; border-radius: 3px; }
+    .produto-card { width: 160px; height: 240px; background: #fff; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; padding: 10px; cursor: pointer; transition: transform 0.2s; flex-shrink: 0; }
+    .produto-card:hover { transform: scale(1.05); }
+    .produto-card img { width: 100%; height: 140px; object-fit: contain; border-radius: 6px; margin-bottom: 8px; }
+    .produto-card .nome { font-size: 14px; font-weight: 600; margin-bottom: 4px; height: 32px; overflow: hidden; }
+    .produto-card .preco { font-size: 14px; font-weight: 700; color: #007bff; }
+
+    .carrossel-btn { position: absolute; top: 50%; transform: translateY(-50%); border: none; background: rgba(0,123,255,0.8); color: #fff; font-size: 24px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 10; }
+    .carrossel-btn.left { left: -10px; }
+    .carrossel-btn.right { right: -10px; }
+    .carrossel-btn:hover { background: rgba(0,123,255,1); }
+
+    /* ENCERRADA */
+    .btn-encerrada {
+      background: gray !important;
+      cursor: not-allowed !important;
+      color: #fff !important;
+    }
+    .preco-encerrada {
+      color: red;
+      font-weight: 700;
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    footer { background: #fff; border-top: 1px solid #ddd; padding: 15px; text-align: center; font-size: 14px; color: #555; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-text">Garimpatudo</div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav id="menu">
+      <a href="index.html">🏠 Início</a>
+      <a href="index.html">🛍️ Produtos</a>
+      <a href="contato.html">📩 Contato</a>
+      <a href="login.html">👤 Login</a>
+    </nav>
+  </header>
+ 
+  <div class="breadcrumb" id="breadcrumb"> Início / Loja / <span id="breadcrumb-titulo"></span> </div>
+
+  <div class="container">
+    <div class="produto-img">
+      <img id="produto-img" src="https://via.placeholder.com/400x300" alt="Produto">
+    </div>
+    <div class="titulo" id="produto-titulo">Carregando...</div>
+    <div class="preco" id="produto-preco"></div>
+    <div class="descricao" id="produto-descricao"></div>
+
+    <!-- CUPOM -->
+    <div class="cupom-container" id="cupom-container">
+      <div class="cupom" id="produto-cupom">🎟️ CUPOM</div>
+      <button class="btn-copiar" id="btn-copiar">Copiar cupom</button>
+    </div>
+
+    <div class="btns">
+      <button class="btn-primario" id="btn-loja">Acessar promoção</button>
+    </div>
+
+    <div class="dica">
+      <strong>💡 Dica Garimpatudo:</strong><br>
+      Muitas vezes as promoções esgotam em minutos! Nós apenas divulgamos, todo o controle é da loja.
+    </div>
+
+    <!-- CARROSSEL -->
+    <div class="carrossel-container">
+      <h3>Produtos Relacionados</h3>
+      <div class="carrossel-wrapper">
+        <button class="carrossel-btn left" onclick="scrollCarrossel(-1)">&#10094;</button>
+        <div class="carrossel" id="carrossel"></div>
+        <button class="carrossel-btn right" onclick="scrollCarrossel(1)">&#10095;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <footer>© 2025 Garimpatudo - Todos os direitos reservados <br></footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+  authDomain: "garimpatudo-c1d44.firebaseapp.com",
+  projectId: "garimpatudo-c1d44",
+  storageBucket: "garimpatudo-c1d44.appspot.com",
+  messagingSenderId: "1095541536253",
+  appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const urlParams = new URLSearchParams(window.location.search);
+const produtoId = urlParams.get("id") || "produto1";
+let cupomAtual = "";
+
+// Função para carregar produto
+async function carregarProduto() {
+  const docRef = doc(db, "produtos", produtoId);
+  const docSnap = await getDoc(docRef);
+
+  if (!docSnap.exists()) return alert("Produto não encontrado!");
+
+  const produto = docSnap.data();
+
+  document.getElementById("produto-img").src = produto.imagem;
+  document.getElementById("produto-titulo").innerText = produto.nome;
+  document.getElementById("produto-descricao").innerText = produto.descricao;
+  document.getElementById("breadcrumb-titulo").innerText = produto.nome;
+
+  const btnLoja = document.getElementById("btn-loja");
+  const cupomContainer = document.getElementById("cupom-container");
+  const precoEl = document.getElementById("produto-preco");
+
+  if (produto.status && produto.status.toLowerCase() === "ativo") {
+    // Produto ativo
+    precoEl.innerText = "R$ " + produto.preco;
+    precoEl.classList.remove("preco-encerrada");
+
+    if (produto.cupom) {
+      cupomContainer.style.display = "block";
+      document.getElementById("produto-cupom").innerText = "🎟️ " + produto.cupom;
+      cupomAtual = produto.cupom;
+    } else {
+      cupomContainer.style.display = "none";
+    }
+
+    btnLoja.disabled = false;
+    btnLoja.innerText = "Acessar promoção";
+    btnLoja.classList.remove("btn-encerrada");
+    btnLoja.onclick = () => {
+      if (cupomAtual) navigator.clipboard.writeText(cupomAtual);
+      window.open(produto.link, "_blank");
+    };
+
+  } else {
+    // Produto encerrado
+    precoEl.innerText = "🚫 Oferta Encerrada";
+    precoEl.classList.add("preco-encerrada");
+
+    btnLoja.disabled = true;
+    btnLoja.innerText = "Encerrada";
+    btnLoja.classList.add("btn-encerrada");
+
+    cupomContainer.style.display = "none";
+    btnLoja.onclick = null;
+  }
+}
+
+// Função para copiar cupom
+function copiarCupom() {
+  const cupomEl = document.getElementById("produto-cupom");
+  if (!cupomEl) return;
+
+  const texto = cupomEl.innerText.replace(/[^a-zA-Z0-9]/g, "");
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(texto).then(() => mostrarToast("✅ Cupom copiado!"));
+  } else {
+    const input = document.createElement("input");
+    input.value = texto;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    document.body.removeChild(input);
+    mostrarToast("✅ Cupom copiado!");
+  }
+}
+
+// Toast
+function mostrarToast(mensagem) {
+  const toast = document.getElementById("toast");
+  toast.textContent = mensagem;
+  toast.className = "toast show";
+  setTimeout(() => toast.classList.remove("show"), 2000);
+}
+
+// Menu responsivo
+function toggleMenu() {
+  document.getElementById("menu").classList.toggle("show");
+}
+
+// Carrossel de produtos relacionados
+async function carregarProdutosRelacionados() {
+  const carrossel = document.getElementById("carrossel");
+  const querySnapshot = await getDocs(collection(db, "produtos"));
+
+  querySnapshot.forEach(docItem => {
+    const p = docItem.data();
+    if (p.status === "ativo" && docItem.id !== produtoId) {
+      const card = document.createElement("div");
+      card.className = "produto-card";
+      card.innerHTML = `
+        <img src="${p.imagem}" alt="${p.nome}">
+        <div class="nome">${p.nome}</div>
+        <div class="preco">R$ ${p.preco}</div>
+      `;
+      card.onclick = () => window.location.href = "resumo.html?id=" + docItem.id;
+      carrossel.appendChild(card);
+    }
+  });
+}
+
+// Carrossel scroll
+function scrollCarrossel(direcao) {
+  const carrossel = document.getElementById("carrossel");
+  carrossel.scrollBy({ left: direcao * 170, behavior: "smooth" });
+}
+
+// Event listeners
+document.getElementById("btn-copiar").onclick = copiarCupom;
+window.toggleMenu = toggleMenu;
+window.scrollCarrossel = scrollCarrossel;
+
+// Inicialização
+carregarProduto();
+carregarProdutosRelacionados();
+</script>
+</body>
+</html>

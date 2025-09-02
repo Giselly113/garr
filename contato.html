@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato - Garimpatudo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #eef2f7, #d9e3f0);
+    }
+
+    .container {
+      position: relative;
+      text-align: center;
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 0.6s ease;
+      max-width: 500px;
+      width: 90%;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      color: #2d2d2d;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    p {
+      color: #666;
+      font-size: 15px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+      padding: 14px 28px;
+      text-decoration: none;
+      color: white;
+      background: linear-gradient(135deg, #2d72ff, #1a50d1);
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(45, 114, 255, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(26, 80, 209, 0.4);
+    }
+
+    .btn i {
+      font-size: 18px;
+    }
+
+    form {
+      margin-top: 25px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      margin-bottom: 15px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    button.enviar {
+      width: 100%;
+      background: linear-gradient(135deg, #2d72ff, #1a50d1);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button.enviar:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(26, 80, 209, 0.4);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    footer {
+      color: #555;
+      text-align: center;
+      padding: 20px 10px;
+      font-size: 13px;
+      margin-top: auto;
+    }
+
+    footer span {
+      color: #2d72ff;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="close-btn" onclick="fechar()">×</span>
+    <h1>Fale Conosco</h1>
+    <p>Escolha um canal ou envie uma mensagem pelo formulário abaixo:</p>
+
+    <!-- Botões -->
+    <a href="https://wa.me/5573982013695" target="_blank" class="btn">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+    <a href="https://www.instagram.com/garimpatudooficial/?hl=pt_BR" target="_blank" class="btn">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+
+    <!-- Formulário -->
+    <form id="contatoForm">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" required>
+
+      <label for="mensagem">Mensagem</label>
+      <textarea id="mensagem" required></textarea>
+
+      <button type="submit" class="enviar">Enviar Mensagem</button>
+    </form>
+  </div>
+
+  <footer>
+    © 2025 <span>Garimpatudo</span> - Todos os direitos reservados
+  </footer>
+
+  <!-- Firebase -->
+  <script type="module">
+    // Import Firebase
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.4/firebase-firestore.js";
+
+    // Configuração Firebase (substitua pelos seus dados)
+ const firebaseConfig = {
+  apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+  authDomain: "garimpatudo-c1d44.firebaseapp.com",
+  projectId: "garimpatudo-c1d44",
+  storageBucket: "garimpatudo-c1d44.appspot.com",
+  messagingSenderId: "1095541536253",
+  appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594"
+};
+    // Inicializar Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Função fechar
+    function fechar() {
+      window.close();
+      window.history.back();
+    }
+    window.fechar = fechar;
+
+    // Enviar formulário
+    document.getElementById("contatoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mensagem = document.getElementById("mensagem").value.trim();
+
+      try {
+        await addDoc(collection(db, "mensagens"), {
+          nome,
+          email,
+          mensagem,
+          data: serverTimestamp()
+        });
+
+        alert("✅ Sua mensagem foi enviada com sucesso!");
+        e.target.reset();
+      } catch (error) {
+        console.error("Erro ao enviar mensagem:", error);
+        alert("❌ Ocorreu um erro. Tente novamente.");
+      }
+    });
+  </script>
+</body>
+</html>
